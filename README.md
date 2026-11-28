@@ -8,14 +8,14 @@ Suspector is a free Atlassian Forge app built for Codegeist 2026 by Shiran Yu (i
 Teams that build medical-device software keep their design-control trace (needs, requirements, hazards, risk
 controls, tests, AI models, SOUP) in Jira. When code, a model or a requirement changes, the tests that verified the
 old version stop proving anything, and today someone finds out by spreadsheet before an audit. Suspector reads the
-Jira project as an IEC 62304 / ISO 14971 trace, re-opens exactly the tests a change invalidated (requirement edits,
+Jira project as an IEC 62304 / ISO 14971 trace, re-opens the tests a change may have invalidated (requirement edits,
 merged pull requests, new AI model weights, SOUP upgrades), says why, and checks a release before it ships.
 
 ## Built for Codegeist 2026 (Apps for Specialized Industries)
 | Bonus prize | Manifest module | What it does | Where to see it |
 |---|---|---|---|
-| Best Agents | `rovo:agent` `suspector-audit-prep` + `rovo:skill` `iec62304-gap-review`, 13 `action`s | Answers from the trace (what to re-run, which hazard to reassess); asks the team whether a model change is within the FDA PCCP instead of guessing; drafts and links a missing test | Video 1:20–1:58; Rovo chat → Suspector Audit Prep |
-| Best app with Atlassian MCP | `rovo:mcp` (the same 13 actions) | A coding agent (e.g. Claude Code, signed in once with OAuth) that runs the retraining records test results against a model version and asks what a change would re-open | Video 1:58–2:25; [MCP skill](skills/suspector-mcp/SKILL.md) |
+| Best Agents | `rovo:agent` `suspector-audit-prep` + `rovo:skill` `iec62304-gap-review`, 13 `action`s | Answers from the trace (what to re-run, which hazard to reassess); asks the team whether a model change is within the FDA PCCP instead of guessing; drafts and links a missing test. Assignable: start it on a work item from Jira's **Agents** button, or @mention it in a comment; it writes an impact review for a person to post. Event-driven: a Jira Automation flow (trigger "Pull request merged" → Rovo "Use agent" Suspector Audit Prep, actions off → "Add comment to work item" with `{{agentResponse}}`) posts that review on the work item (verified with its manual-trigger copy) | Video 1:20–1:58; Rovo chat or a work item's Agents button → Suspector Audit Prep |
+| Best app with Atlassian MCP | `rovo:mcp` (the same 13 actions) | A coding agent (e.g. Claude Code, signed in once with OAuth) records test results against a model version and asks what a change would re-open | Video 1:58–2:25; [MCP skill](skills/suspector-mcp/SKILL.md) |
 | Best Teamwork Graph integration | Teamwork Graph API (pull requests, commits, builds, deployments per work item) | A merged pull request or deployment on a traced item re-opens the tests that verified it, naming the change | Video 0:54–1:20; the Suspector project page's "re-opened by changes" call-out |
 
 Runs on Atlassian: Forge functions, KVS and Jira/Confluence APIs only; no servers of our own.
@@ -33,6 +33,10 @@ Runs on Atlassian: Forge functions, KVS and Jira/Confluence APIs only; no server
 3. Optional: Rovo chat → **Suspector Audit Prep**; MCP clients after an admin enables Suspector's tools in
    admin.atlassian.com → Apps → Sites → your site → Connected apps → Suspector. For your own agent (IDE or
    terminal; Forge MCP tools need a one-time OAuth sign-in, so no unattended CI job), add the open-source skill [skills/suspector-mcp/SKILL.md](skills/suspector-mcp/SKILL.md) (MIT).
+4. Optional, an impact review on every merge: Space settings → Automation → create a flow. Trigger **Pull request
+   merged**; action **Use agent** (Rovo) → Suspector Audit Prep, prompt "A pull request merged on {{issue.key}}. Do an
+   impact review of this work item.", leave **Let this agent take actions** off; action **Add comment to work item**
+   with `{{agentResponse}}`. A copy with a **Manual trigger** lets you run it on any work item.
 
 ## Common questions
 - **My issues do not appear.** Suspector reads issues labelled `suspector` or `suspector-<kind>` (for example `suspector-requirement`), issues of a mapped type (for example
@@ -44,6 +48,10 @@ Runs on Atlassian: Forge functions, KVS and Jira/Confluence APIs only; no server
   Gaps and Release tabs and "What must be re-verified if this changes?" on a work item give the same answers.
 - **No Confluence space to publish to.** The snapshot needs Confluence with at least one space; create one, then
   reload the list on the Readiness and snapshot tab.
+- **My MCP client says the server "rejected" its credentials on reconnect.** The token came from the generic Atlassian
+  consent, not from Suspector's. Clear the server's authentication in the client, then authenticate again with the whole
+  authorize URL (it carries a `resource=` parameter). The consent page must name Suspector and your site; if it only
+  asks for "access to your Atlassian account", the URL was cut short.
 - **Does Suspector certify compliance?** No. It checks traceability against IEC 62304:2006+A1:2015 and
   ISO 14971:2019 and supports your quality team; it is not a conformity determination, and release decisions stay
   with your qualified people.
@@ -62,7 +70,16 @@ placeholder "FDA ??", 1 use case UC7, which lists no goals, 1 "EC23b §4.2.22", 
 10% because only traced goals (5 of 8) can score without tests or risk estimates; this is not a judgement of the
 document. Adapted by us; not affiliated with or endorsed by its authors or Kansas State University.
 
+## Replayed on a change history we did not write
+Suspector's change rule replayed on the 32 merged pull requests of MONAI's lung nodule CT detector (Apache-2.0,
+2022 to 2026): of 29 that published no new validation, the engine named 21 as a reason to re-run the published
+validation and did not name 8. Two labellings of each diff by AI agents (one blind) put 11 or 12 of the 21 as able to
+change the result, with 0 or 1 missed. It tests the engine's rule, not the app, and says nothing about the model's
+quality. Every pull request, the method and what it does not show: [OUTSIDE-REPLAY.md](OUTSIDE-REPLAY.md). Not
+affiliated with or endorsed by MONAI or NVIDIA.
+
 ## Limits
+The full list, with what the demo does not prove and what earlier versions got wrong: [limits.md](limits.md).
 - One Jira project per analysis; up to 2,000 traced issues per load. Suspector says when a project or a fix version
   reaches that limit, and a release check is then not READY.
 - Development activity (Teamwork Graph) is read for up to 100 traced items per analysis (in a release check the
@@ -76,6 +93,9 @@ document. Adapted by us; not affiliated with or endorsed by its authors or Kansa
 - Teamwork Graph has no merge time: a pull request's change time is the last-update time Suspector first read for it.
 - On large projects Teamwork Graph can rate-limit a second read within about a minute; Suspector then says how many
   items it checked (seen on a 798-issue test project).
+- Teamwork Graph sometimes refuses reads for a few minutes ("User is not permitted to query this organization", seen
+  on the demo site on 2026-11-26 to 28). Suspector retries once, then uses each item's last good reading and says so
+  ("from the last reading"); an item never read before is reported as not checked. Refresh a few minutes later.
 
 ## Uninstall
 Site admins: Jira → Apps → Manage apps → Suspector → Uninstall. See the privacy policy for what remains.

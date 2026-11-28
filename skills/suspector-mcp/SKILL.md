@@ -29,11 +29,11 @@ decision these tools record.
 |---|---|---|
 | `get-audit-readiness` | trace readiness, its checks and the worst gaps | `projectKey` |
 | `list-gaps` | all gaps with the clause an auditor would cite | `projectKey`, `severity`, `kind` |
-| `get-trace` | what one issue traces to, its gaps, linked tests that are suspect | `issueKey` |
-| `get-change-impact` | before a change: tests to re-run, hazards to re-assess, items to review | `issueKeys` (comma-separated) |
+| `get-trace` | what one issue traces to (each linked test with its result and model version), its gaps, linked tests that are suspect (passed before a change; a failed test is not suspect, it shows `result: fail`) | `issueKey` |
+| `get-change-impact` | before or after a change: every test the change re-opens, each with `why` (due now: re-opened by a change, failed or no result; or passed and current), `dueNow` (the ones to run now), hazards to re-assess, items to review | `issueKeys` (comma-separated) |
 | `register-model-version` | record new trained weights and whether the change is within the authorised PCCP | `modelKey`, `version`, `pccp` (`within` or `outside`) |
 | `record-test-result` | record pass, fail or not-run, with the model version the run used | `testKey`, `result`, `testedVersion` |
-| `review-suspect-test` | close a suspect test without a re-run, with a written impact rationale (IEC 62304 §8.2.3); refused when the test's development activity could not be read in full | `testKey`, `rationale` |
+| `review-suspect-test` | close a suspect test without a re-run, with a written impact rationale (IEC 62304 §8.2.3); refused when the test's development activity could not be read in full, or when the result was recorded on an older model version (new weights need a re-run) | `testKey`, `rationale` |
 | `create-trace-item` | add a missing need, requirement, hazard, control, test, SOUP item or model, linked | `kind`, `summary`, `linkTo`, `description` |
 | `set-hazard-risk` | set initial or residual severity × probability (1–5) | `hazardKey`, `severity`, `probability`, `residual` |
 | `set-soup-status` | record a SOUP item's version and that its published anomaly list was reviewed; an upgrade from a recorded version needs a fresh review and re-opens the tests of requirements that use it (IEC 62304 §7.1.3, §8.1.2) | `soupKey`, `version`, `anomaliesReviewed` |
@@ -46,7 +46,7 @@ decision these tools record.
 1. `get-trace` on the model issue: note its current version, linked tests and any gap.
 2. `register-model-version` with the new version. Ask the user whether the change is within the authorised PCCP;
    never guess `pccp`. If it is outside, say that a new marketing submission may be needed and stop there.
-3. `get-change-impact` on the model issue: the tests to re-run and the hazards to re-assess.
+3. `get-change-impact` on the model issue: the tests the change re-opens; `dueNow` names the ones still to run (a test recorded on the new version reads "passed on <version> and current") and the hazards to re-assess.
 4. Run the tests in the user's pipeline. For each finished run, `record-test-result` with the real result and
    `testedVersion` set to the version the run used. Record only results that actually ran.
 5. `get-audit-readiness` to confirm nothing is still suspect, then offer `publish-trace-report`.
