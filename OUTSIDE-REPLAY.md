@@ -48,6 +48,9 @@ under Apache-2.0; not affiliated with or endorsed by MONAI or NVIDIA.
 ## What this does not show
 - Not that the model got worse, nor that MONAI skipped testing: we read only the metrics published in the README, and
   their CI may run inference. A research model zoo is not a regulated device and owes no IEC 62304 re-verification.
+- The replay decides what a change touched from the files its diff changed. The app instead attaches a pull request
+  to the Jira work item it names, so the replay's precision holds only for a team whose pull requests name the item
+  they change; a docs-only pull request that names the model's work item would re-open the test in the app.
 - The trace and the change rules are ours; a finer mapping (inference apart from training files, every pinned package
   as SOUP) would cut the false alarms and the #122 miss. The labels are judgement calls by two AI agents.
 - One model, one test.

@@ -19,6 +19,10 @@ Numbers here come from `facts.json` in the project (written by a script from the
 - "Changed after the test passed" is judged by time and, for AI models, by the recorded model version. A test run on a
   feature branch before the merge stays suspect until it is re-recorded or reviewed.
 - Teamwork Graph has no merge time: a pull request's change time is the last-update time Suspector first read for it.
+- A pull request counts on the Jira work item it names, whatever files it changed; a docs-only pull request that names
+  a traced item re-opens its tests (a reviewer clears it with "No re-test needed" and a rationale).
+- Risk acceptability uses one fixed matrix (severity x probability: up to 4 acceptable, 5 to 9 review, 10 and over
+  unacceptable), not the criteria of the manufacturer's own risk management plan (ISO 14971 §4.4).
 - Test results are recorded in Suspector (work item panel, Rovo agent or MCP tools), not imported from a
   test-management tool.
 - Open Bugs are listed as known residual anomalies (IEC 62304 §5.8.2); Suspector cannot tell whether each was evaluated
