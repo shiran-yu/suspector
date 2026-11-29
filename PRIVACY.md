@@ -19,8 +19,10 @@ its own.
   choose when you publish a snapshot.
 - **Teamwork Graph** (read only): development activity linked to traced Jira issues — pull-request titles and
   status, commit IDs and messages, build and deployment names and states, their times and URLs. This is used
-  in memory to decide which verifications are out of date. Only the URL of each pull request or deployment and the
-  time Suspector first saw it are kept in Forge storage (a merged pull request's time can move with later edits).
+  in memory to decide which verifications are out of date. Kept in Forge storage, per project: the URL of each pull
+  request or deployment and the time Suspector first saw it (a merged pull request's time can move with later
+  edits), and the last good reading of each item (kind, URL and time of each artifact; no titles; up to 300 items),
+  used when Teamwork Graph refuses a live read.
 
 ## What Suspector writes
 Only when you or an agent you instruct asks it to, except the change time in the first bullet.
@@ -33,8 +35,8 @@ Only when you or an agent you instruct asks it to, except the change time in the
   comment to the person who made the change, as it does for any comment.
 - **Confluence**: snapshot pages you publish.
 - **Forge storage** (per installation, per project): the software safety class you select, metadata of the
-  last snapshot (time, readiness score, number of gaps, page URL and title), and the first-seen times of pull
-  requests and deployments described above.
+  last snapshot (time, readiness score, number of gaps, page URL and title), and the first-seen times and last
+  reading of pull requests and deployments described above.
 
 ## Who is responsible
 The developer named above, and not Atlassian, is responsible for the privacy, security and integrity of any data
