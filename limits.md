@@ -33,6 +33,9 @@ Numbers here come from `facts.json` in the project (written by a script from the
   a 798-issue test project), or refuse reads for a few minutes ("not permitted to query this organization", seen on
   the demo site 2026-11-26 to 28). Suspector then uses each item's last good reading and says so; a release check withholds READY when such an item is in the release's scope or can re-open a test in it. The last reading keeps no titles, so those changes show without one.
 - Forge MCP tools need a one-time OAuth sign-in per client; no unattended pipeline.
+- Results, risk estimates and model versions live in the work item's `traceguard` property. Anyone who may edit the
+  work item can also change that property through Jira's REST API, without Suspector's audit comment: the comments are
+  the record of what Suspector wrote, not a tamper-evident log.
 
 ## 2. What the demo does not prove
 
