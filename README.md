@@ -14,9 +14,9 @@ merged pull requests, new AI model weights, SOUP upgrades), says why, and checks
 ## Built for Codegeist 2026 (Apps for Specialized Industries)
 | Bonus prize | Manifest module | What it does | Where to see it |
 |---|---|---|---|
-| Best Agents | `rovo:agent` `suspector-audit-prep` + `rovo:skill` `iec62304-gap-review`, 13 `action`s | Answers from the trace (what to re-run, which hazard to reassess); asks the team whether a model change is within the FDA PCCP instead of guessing; drafts and links a missing test. Assignable: start it on a work item from Jira's **Agents** button, or @mention it in a comment; it writes an impact review for a person to post. Event-driven: a Jira Automation flow (trigger "Pull request merged" → Rovo "Use agent" Suspector Audit Prep, actions off → "Add comment to work item" with `{{agentResponse}}`) posts that review on the work item (verified with its manual-trigger copy) | Video 1:20–1:58; Rovo chat or a work item's Agents button → Suspector Audit Prep |
-| Best app with Atlassian MCP | `rovo:mcp` (the same 13 actions) | A coding agent (e.g. Claude Code, signed in once with OAuth) records test results against a model version and asks what a change would re-open | Video 1:58–2:25; [MCP skill](skills/suspector-mcp/SKILL.md) |
-| Best Teamwork Graph integration | Teamwork Graph API (pull requests, commits, builds, deployments per work item) | A merged pull request or deployment on a traced item re-opens the tests that verified it, naming the change | Video 0:54–1:20; the Suspector project page's "re-opened by changes" call-out |
+| Best Agents | `rovo:agent` `suspector-audit-prep` + `rovo:skill` `iec62304-gap-review`, 13 `action`s | Answers from the trace (what to re-run, which hazard to reassess); asks the team whether a model change is within the FDA PCCP instead of guessing; drafts and links a missing test. Assignable: start it on a work item from Jira's **Agents** button, or @mention it in a comment; it writes an impact review for a person to post. Event-driven: a Jira Automation flow (trigger "Pull request merged" → Rovo "Use agent" Suspector Audit Prep, actions off → "Add comment to work item" with `{{agentResponse}}`) posts that review on the work item (verified on a real merge on 2026-11-29: the comment arrived 20 s after it) | Video 1:05–1:27 and 2:04–2:10; Rovo chat or a work item's Agents button → Suspector Audit Prep |
+| Best app with Atlassian MCP | `rovo:mcp` (the same 13 actions) | A coding agent (e.g. Claude Code, signed in once with OAuth) records test results against a model version and asks what a change would re-open | Video 1:27–1:39; [MCP skill](skills/suspector-mcp/SKILL.md) |
+| Best Teamwork Graph integration | Teamwork Graph API (pull requests, commits, builds, deployments per work item) | A merged pull request or deployment on a traced item re-opens the tests that verified it, naming the change | Video 0:51–1:05 and 1:56–2:04; the Suspector project page's "re-opened by changes" call-out |
 
 Runs on Atlassian: Forge functions, KVS and Jira/Confluence APIs only; no servers of our own.
 
@@ -64,7 +64,8 @@ source: http://pub.santoslab.org/open-pca-pump/artifacts/Open-PCA-Pump-Requireme
 project by the document's own citations: 8 goals as Stakeholder Needs, 24 exception cases as Hazards (our mapping)
 and 143 requirements as System Requirements, with plain Jira links. The findings concern citations as written, not
 content. Suspector reported, among others: no requirement reaches goals G6 and G7 (the authentication and
-confidentiality requirements R8.1.0 and R8.2.0 cite use case UC1 or nothing); 70 of the 143 requirements reach no
+confidentiality requirements R8.1.0 and R8.2.0 cite use case UC1 or nothing), nor the umbrella goal G0, which the
+document refines only through G1-G5; 70 of the 143 requirements reach no
 goal (43 cite nothing, 23 a standard, a paper, "many EC" or "all UC and EC", which our import does not link, 2 the
 placeholder "FDA ??", 1 use case UC7, which lists no goals, 1 "EC23b §4.2.22", whose section is EC22's). Readiness is
 10% because only traced goals (5 of 8) can score without tests or risk estimates; this is not a judgement of the
