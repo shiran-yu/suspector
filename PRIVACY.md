@@ -1,6 +1,6 @@
 # Suspector privacy policy
 
-_Last updated: 2026-11-26. Vendor: Shiran Yu (independent developer). Contact: https://github.com/shiran-yu/suspector/issues._
+_Last updated: 2026-11-30. Vendor: Shiran Yu (independent developer). Contact: https://github.com/shiran-yu/suspector/issues._
 
 Suspector is an Atlassian Forge app for Jira and Confluence that checks design-control traceability for
 medical-device software (IEC 62304, ISO 14971, FDA PCCP). It runs entirely on Atlassian's Forge platform
@@ -29,7 +29,8 @@ Only when you or an agent you instruct asks it to, except the change time in the
 - **Jira, automatically**: when the summary or description of a requirement or risk control is edited, the time of
   that edit in the issue's `traceguard` property, so the tests that verified the old text show as suspect.
 - **Jira**: the `traceguard` issue property (item kind, test results and times, risk estimates, model versions,
-  review times), labels (`suspector`, `suspector-<kind>`, `suspector-sample`; issues labelled before the rename keep `traceguard`,
+  review times, the model version a result was recorded on, whether a model change is within the PCCP, and
+  the evidence text a run reports with its result, up to 500 characters), labels (`suspector`, `suspector-<kind>`, `suspector-sample`; issues labelled before the rename keep `traceguard`,
   `tg-<kind>` or `traceguard-sample`, which are still read), issue links, new issues (sample data or
   trace items you create) and short audit comments ("Suspector: result recorded: PASS."). Jira attributes each
   comment to the person who made the change, as it does for any comment.
