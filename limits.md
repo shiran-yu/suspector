@@ -44,6 +44,8 @@ Numbers here come from `facts.json` in the project (written by a script from the
 - The Open PCA test checks citations as written in a document we did not author; it judges no requirement's content.
 - Teamwork Graph was tested with GitHub for Atlassian on one demo site and one repository. Bitbucket and GitLab reach
   Suspector through the same Teamwork Graph objects but were not tested.
+- The judge path (install link, sample, steps) was run on an empty sandbox site with the app owner's own Atlassian
+  account, not under a separate account.
 - No medical-device team has used Suspector in its quality system yet. Before any such use, validate it for the
   intended use (ISO 13485:2016 clause 4.1.6).
 
